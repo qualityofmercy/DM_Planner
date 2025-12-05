@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Menu Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Smart Menu Planner</h1>
+            <p>Automate your daily meal planning with AI-powered suggestions</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Inventory Section -->
+            <section class="card">
+                <h2>📦 Pantry & Fridge Inventory</h2>
+                <div class="inventory-controls">
+                    <input type="text" id="inventoryInput" placeholder="Add ingredient (e.g., chicken, rice)">
+                    <button onclick="addInventoryItem()">Add Item</button>
+                    <button onclick="showImageUpload()" class="secondary">📷 Upload Image (v2)</button>
+                </div>
+                <div id="inventoryList" class="tag-list"></div>
+            </section>
+
+            <!-- Menu Planning Section -->
+            <section class="card">
+                <h2>📅 Today's Menu</h2>
+                <div class="date-selector">
+                    <input type="date" id="menuDate" value="">
+                    <button onclick="suggestMenu()">✨ Suggest Menu</button>
+                </div>
+                
+                <div id="menuDisplay" class="menu-display">
+                    <div class="meal-card">
+                        <h3>🌅 Breakfast</h3>
+                        <div id="breakfast" class="meal-content">Click "Suggest Menu" to get started</div>
+                    </div>
+                    <div class="meal-card">
+                        <h3>☀️ Lunch</h3>
+                        <div id="lunch" class="meal-content">Click "Suggest Menu" to get started</div>
+                    </div>
+                    <div class="meal-card">
+                        <h3>🌙 Dinner</h3>
+                        <div id="dinner" class="meal-content">Click "Suggest Menu" to get started</div>
+                    </div>
+                </div>
+
+                <div class="menu-actions">
+                    <button onclick="saveMenu()" id="saveMenuBtn" disabled>💾 Save Menu</button>
+                    <button onclick="generateShoppingList()" id="shoppingBtn" disabled>🛒 Generate Shopping List</button>
+                </div>
+            </section>
+
+            <!-- Shopping List Section -->
+            <section class="card" id="shoppingSection" style="display: none;">
+                <h2>🛒 Shopping List</h2>
+                <div id="shoppingList" class="shopping-list"></div>
+                <button onclick="exportShoppingList()" class="secondary">📤 Export (v2: App Integration)</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal for Image Upload -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeImageModal()">&times;</span>
+            <h2>Upload Pantry/Fridge Image</h2>
+            <p>This feature will use OCR to detect ingredients from your photos (Coming in v2)</p>
+            <input type="file" id="imageUpload" accept="image/*">
+            <button onclick="uploadImage()">Upload</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
